@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<title>Panther City ParTee | Indoor Golf on Camp Bowie | Site Preview</title>
+<style>
+  :root{
+    --ink:#0a0b09; --pit:#101310; --moss:#141d16; --line:rgba(244,241,232,.09);
+    --bone:#f4f1e8; --dim:#a8a698; --turf:#53b36b; --turf-deep:#1e3d2b; --amber:#e5a33f;
+    --serif:"Palatino Linotype","Palatino","Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,monospace;
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--turf);color:var(--ink)}
+
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(42rem 30rem at 85% -5%, rgba(83,179,107,.13), transparent 60%),
+      radial-gradient(36rem 26rem at -10% 45%, rgba(229,163,63,.07), transparent 60%),
+      radial-gradient(50rem 36rem at 55% 115%, rgba(30,61,43,.5), transparent 65%);}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");}
+
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* promo banner */
+  .promo{position:relative;z-index:2;background:linear-gradient(90deg,var(--turf-deep),#2a5a3a);
+    text-align:center;padding:9px 16px;font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--bone)}
+  .promo a{color:var(--amber);text-decoration:none;font-weight:700}
+  .promo a:hover{text-decoration:underline}
+
+  /* nav */
+  .navbar{position:sticky;top:0;z-index:50;background:rgba(10,11,9,.78);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line)}
+  .navin{max-width:1180px;margin:0 auto;padding:0 24px;height:66px;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px}
+  .nlinks{display:flex;gap:4px}
+  .nlinks.right{justify-content:flex-end;align-items:center;gap:10px}
+  .nlinks a.lnk{color:var(--dim);text-decoration:none;font-size:11.5px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:999px;
+    transition:color .5s var(--ease),background .5s var(--ease)}
+  .nlinks a.lnk:hover{color:var(--bone);background:rgba(244,241,232,.06)}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bone);justify-self:center}
+  .mark b{font-family:var(--serif);font-size:15px;letter-spacing:.05em;font-weight:600;white-space:nowrap}
+  .cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    background:var(--turf);color:#07130b;font-weight:700;font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;
+    padding:9px 9px 9px 18px;border-radius:999px;
+    transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .cta .pip{width:26px;height:26px;border-radius:999px;background:rgba(7,19,11,.18);
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+    transition:transform .5s var(--ease)}
+  .cta:hover{transform:translateY(-1px);box-shadow:0 14px 34px -14px rgba(83,179,107,.55)}
+  .cta:hover .pip{transform:translate(2px,-1px)}
+  .cta:active{transform:scale(.98)}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--turf)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--turf)}
+
+  /* hero */
+  header{position:relative;padding:96px 0 72px;overflow:hidden}
+  .cat-wm{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(46vw,540px);
+    opacity:.06;pointer-events:none}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+  h1{font-weight:800;font-size:clamp(42px,6.2vw,76px);line-height:.98;
+    letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;margin:20px 0 8px}
+  h1 .accent{font-family:var(--serif);font-style:italic;font-weight:500;
+    text-transform:none;color:var(--turf);letter-spacing:0}
+  .lede{color:var(--dim);font-size:16.5px;max-width:46ch;margin:14px 0 32px}
+  .lede b{color:var(--bone);font-weight:600}
+  .hero-ctas{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .ghost{color:var(--bone);text-decoration:none;font-size:13.5px;letter-spacing:.03em;
+    border-bottom:1px solid rgba(244,241,232,.25);padding-bottom:3px;
+    transition:border-color .5s var(--ease)}
+  .ghost:hover{border-color:var(--turf)}
+
+  /* sim HUD */
+  .shell{background:rgba(244,241,232,.045);border:1px solid var(--line);
+    border-radius:30px;padding:9px;box-shadow:0 40px 90px -40px rgba(0,0,0,.85)}
+  .sim{border-radius:22px;overflow:hidden;background:
+      linear-gradient(180deg,#0d1f2b 0%,#132c1c 42%,#1c4227 60%,#245231 78%,#1a3a24 100%);
+    position:relative;aspect-ratio:4/4.3;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.14)}
+  .sim .sky{position:absolute;inset:0;background:radial-gradient(30rem 14rem at 50% 6%,rgba(229,163,63,.16),transparent 55%)}
+  .sim svg.tracer{position:absolute;inset:0;width:100%;height:100%}
+  .tracer path{fill:none;stroke:var(--bone);stroke-width:2;stroke-linecap:round;
+    stroke-dasharray:640;stroke-dashoffset:640;animation:trace 2.6s var(--ease) .5s forwards}
+  .tracer circle{fill:var(--bone);opacity:0;animation:pop .5s var(--ease) 2.9s forwards}
+  @keyframes trace{to{stroke-dashoffset:0}}
+  @keyframes pop{to{opacity:1}}
+  .hud-top{position:absolute;top:16px;left:16px;right:16px;display:flex;
+    justify-content:space-between;align-items:center;font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.14em;color:rgba(244,241,232,.75);text-transform:uppercase}
+  .hud-top .rec{display:flex;align-items:center;gap:7px}
+  .hud-top .rec i{width:7px;height:7px;border-radius:99px;background:var(--amber);
+    animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .hud{position:absolute;left:16px;right:16px;bottom:16px;display:grid;
+    grid-template-columns:repeat(3,1fr);gap:8px}
+  .hud div{background:rgba(7,10,8,.72);backdrop-filter:blur(6px);border:1px solid rgba(244,241,232,.12);
+    border-radius:14px;padding:12px 14px}
+  .hud b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;
+    color:var(--turf);font-variant-numeric:tabular-nums}
+  .hud b.amber{color:var(--amber)}
+  .hud span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,232,.55)}
+
+  /* contact strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(244,241,232,.02)}
+  .stripin{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;
+    justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+  .stripin div{display:flex;flex-direction:column;gap:2px}
+  .stripin span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--dim)}
+  .stripin b{font-size:13.5px;font-weight:600}
+  .stripin a{color:var(--bone);text-decoration:none}
+  .stripin a:hover{color:var(--turf)}
+
+  /* sections */
+  section{padding:100px 0}
+  h2{font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.02;
+    letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance;margin:16px 0 14px}
+  h2 .accent{font-family:var(--serif);font-style:italic;font-weight:500;
+    text-transform:none;color:var(--turf);letter-spacing:0}
+  h2 .accent.amber{color:var(--amber)}
+  .sub{color:var(--dim);max-width:60ch;font-size:15.5px}
+
+  /* offering cards */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+  .card{background:rgba(244,241,232,.045);border:1px solid var(--line);border-radius:26px;padding:8px}
+  .card .core{background:var(--pit);border-radius:19px;padding:28px;height:100%;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.06);display:flex;flex-direction:column;gap:11px}
+  .card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--turf)}
+  .card .tag.amber{color:var(--amber)}
+  .card h3{font-size:20px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+  .card p{color:var(--dim);font-size:14px}
+  .spacer{flex:1}
+  .tlink{color:var(--bone);text-decoration:none;font-size:12px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;
+    transition:color .4s var(--ease)}
+  .tlink::after{content:"→";transition:transform .4s var(--ease)}
+  .tlink:hover{color:var(--turf)}
+  .tlink:hover::after{transform:translateX(4px)}
+
+  /* club statement */
+  .club{background:var(--moss);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    position:relative;overflow:hidden}
+  .club .cat-wm{left:-6%;right:auto;opacity:.07}
+  .clubin{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;position:relative}
+  .club p.big{font-family:var(--serif);font-size:clamp(19px,2.2vw,25px);line-height:1.5;
+    color:var(--bone)}
+  .club p.big em{color:var(--turf)}
+  .club .dim{color:var(--dim);font-size:14.5px;margin-top:18px;max-width:52ch}
+
+  /* membership */
+  .member{background:linear-gradient(140deg,#141d16 0%,#0e1510 55%,#17130a 100%);
+    border:1px solid var(--line);border-radius:30px;padding:9px;margin-top:48px}
+  .memberin{border-radius:22px;border:1px solid rgba(229,163,63,.22);padding:48px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.06)}
+  .member h3{font-size:clamp(24px,3vw,36px);font-weight:800;text-transform:uppercase;
+    letter-spacing:-.01em;line-height:1.05;margin:14px 0 10px}
+  .member h3 .accent{font-family:var(--serif);font-style:italic;font-weight:500;
+    text-transform:none;color:var(--amber)}
+  .member p{color:var(--dim);font-size:14.5px;max-width:48ch}
+  .bens{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .bens li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--bone)}
+  .bens i{flex:none;width:22px;height:22px;border-radius:99px;background:rgba(229,163,63,.14);
+    border:1px solid rgba(229,163,63,.4);color:var(--amber);font-style:normal;
+    display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:2px}
+  .bens span{color:var(--dim)}
+  .bens b{color:var(--bone)}
+  .cta.gold{background:var(--amber);margin-top:22px}
+  .cta.gold:hover{box-shadow:0 14px 34px -14px rgba(229,163,63,.55)}
+
+  /* pricing strip */
+  .rate{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap}
+  .rate .card{flex:1;min-width:260px}
+  .price{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1}
+  .price small{font-family:var(--sans);font-size:13px;color:var(--dim)}
+  .rate ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin:4px 0 16px}
+  .rate li{color:var(--dim);font-size:13.5px;padding-left:18px;position:relative}
+  .rate li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;
+    border-radius:2px;background:var(--turf-deep);border:1px solid var(--turf)}
+  .cta.wide{justify-content:space-between;width:100%}
+
+  /* reviews */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+  .rev .core{gap:14px}
+  .stars{color:var(--amber);letter-spacing:.2em;font-size:13px}
+  .rev p{font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.5;
+    color:var(--bone);text-transform:none}
+  .rev span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+  /* visit */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .hours{display:flex;flex-direction:column;margin-top:26px;border-top:1px solid var(--line)}
+  .hours div{display:flex;justify-content:space-between;padding:13px 2px;
+    border-bottom:1px solid var(--line);font-size:14px}
+  .hours span{color:var(--dim)}
+  .hours b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+  .map{border-radius:19px;background:linear-gradient(160deg,#101710 0%,#0c120d 100%);
+    position:relative;overflow:hidden;aspect-ratio:1/.9;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.06)}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .pin{position:absolute;left:56%;top:44%;transform:translate(-50%,-100%);text-align:center}
+  .pin .dot{width:14px;height:14px;border-radius:99px;background:var(--turf);
+    margin:0 auto;box-shadow:0 0 0 7px rgba(83,179,107,.22);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 13px rgba(83,179,107,.08)}}
+  .pin b{display:block;margin-top:9px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--bone);
+    background:rgba(7,10,8,.8);padding:5px 10px;border-radius:99px;border:1px solid var(--line)}
+
+  /* ready band */
+  .ready{background:var(--turf-deep);border-top:1px solid var(--line);text-align:center;
+    position:relative;overflow:hidden}
+  .ready .cat-wm{width:min(30vw,320px);right:2%;opacity:.1}
+  .ready h2{margin-bottom:10px}
+  .ready .sub{margin:0 auto 30px}
+  .ready .hero-ctas{justify-content:center}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:56px 0 46px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .foot .dim{color:var(--dim);font-size:13px;max-width:38ch}
+  .foot a{color:var(--dim);text-decoration:none;font-size:13px;display:block;
+    padding:3px 0;transition:color .4s var(--ease)}
+  .foot a:hover{color:var(--bone)}
+  .foot h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--turf);margin-bottom:8px}
+  .concept{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.08em;color:var(--dim)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.on{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    .navin{grid-template-columns:auto 1fr;height:60px}
+    .nlinks.left{display:none}
+    .mark{justify-self:start}
+    .nlinks.right a.lnk{display:none}
+    .hero,.visit,.clubin,.memberin{grid-template-columns:1fr;gap:40px}
+    .cards3{grid-template-columns:1fr}
+    .revs{grid-template-columns:1fr}
+    .memberin{padding:30px}
+    header{padding:64px 0 56px}
+    section{padding:66px 0}
+    .cat-wm{display:none}}
+</style>
+
+<div class="glow"></div><div class="grain"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="panther">
+    <polygon points="20,6 38,20 14,34" />
+    <polygon points="80,6 62,20 86,34" />
+    <polygon points="50,12 70,18 86,36 82,62 64,84 50,93 36,84 18,62 14,36 30,18" />
+    <polygon class="eye" points="30,46 44,43 42,52 32,53" />
+    <polygon class="eye" points="70,46 56,43 58,52 68,53" />
+    <polygon class="nose" points="50,61 56,67 50,74 44,67" />
+    <polyline class="wh" points="50,74 50,80" />
+  </g>
+</defs></svg>
+
+<div class="promo">Summer special · it's 105° out there — <a href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">book an air-conditioned bay, $60/hr →</a></div>
+
+<div class="navbar"><div class="navin">
+  <div class="nlinks left">
+    <a class="lnk" href="#play">Play</a>
+    <a class="lnk" href="#membership">Membership</a>
+    <a class="lnk" href="#events">Party</a>
+  </div>
+  <a class="mark" href="#top">
+    <svg width="30" height="30" viewBox="0 0 100 100">
+      <use href="#panther" fill="#0d130e" stroke="#53b36b" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="30,46 44,43 42,52 32,53" fill="#53b36b"/>
+      <polygon points="70,46 56,43 58,52 68,53" fill="#53b36b"/>
+      <polygon points="50,61 56,67 50,74 44,67" fill="#e5a33f"/>
+    </svg>
+    <b>Panther City ParTee</b>
+  </a>
+  <div class="nlinks right">
+    <a class="lnk" href="#reviews">Reviews</a>
+    <a class="lnk" href="#visit">Visit</a>
+    <a class="cta" href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">Book Now <span class="pip">→</span></a>
+  </div>
+</div></div>
+
+<header id="top">
+  <svg class="cat-wm" viewBox="0 0 100 100">
+    <use href="#panther" fill="none" stroke="#f4f1e8" stroke-width="1.2" stroke-linejoin="round"/>
+  </svg>
+  <div class="wrap"><div class="hero">
+    <div>
+      <span class="eyebrow rv">Panther City · West Fort Worth</span>
+      <h1 class="rv d1">The claws come<br>out <span class="accent">after dark.</span></h1>
+      <p class="lede rv d2">Fort Worth has been Panther City since 1875. Now the west side
+        has its den: private simulator bays on Camp Bowie with real courses, tour-grade
+        ball data, and the AC cranked. <b>Up to 4 players a bay</b>, open till <b>2 a.m.</b> nightly.</p>
+      <div class="hero-ctas rv d3">
+        <a class="cta" href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">Book a Bay · $60/hr <span class="pip">→</span></a>
+        <a class="ghost" href="tel:8178830614">or call (817) 883-0614</a>
+      </div>
+    </div>
+    <div class="shell rv d2">
+      <div class="sim">
+        <div class="sky"></div>
+        <svg class="tracer" viewBox="0 0 400 430" preserveAspectRatio="none">
+          <path d="M 60 375 C 130 130, 260 95, 330 200"/>
+          <circle cx="330" cy="200" r="4"/>
+        </svg>
+        <div class="hud-top"><span class="rec"><i></i>Bay 03 · Live</span><span>Pebble Beach · Hole 7</span></div>
+        <div class="hud">
+          <div><b>167<small>&nbsp;mph</small></b><span>Ball speed</span></div>
+          <div><b class="amber">243<small>&nbsp;yds</small></b><span>Carry</span></div>
+          <div><b>2,340</b><span>Spin rpm</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</header>
+
+<div class="strip"><div class="stripin">
+  <div><span>Address</span><b>9124 Camp Bowie W Blvd, Ste 550 · Fort Worth, TX 76116</b></div>
+  <div><span>Hours</span><b>Mon–Sun · 9:00a – 2:00a</b></div>
+  <div><span>Phone</span><b><a href="tel:8178830614">(817) 883-0614</a></b></div>
+  <div><span>Walk-ins</span><b>Welcome · booking recommended</b></div>
+</div></div>
+
+<section id="play"><div class="wrap">
+  <span class="eyebrow rv">The Experience</span>
+  <h2 class="rv d1">Train. Play. <span class="accent">Prowl.</span></h2>
+  <p class="sub rv d2">Every bay runs a full simulator setup. Play world-famous courses,
+    grind the range with real launch data, or turn the night into a party.</p>
+  <div class="cards3">
+    <div class="card rv"><div class="core">
+      <span class="tag">Play &amp; Practice</span>
+      <h3>Bay Rentals</h3>
+      <p>Championship courses, driving range, closest-to-pin and skills challenges.
+        Ball speed, carry, and spin on every swing, so practice actually lowers your
+        handicap.</p>
+      <div class="spacer"></div>
+      <a class="tlink" href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">Book a bay</a>
+    </div></div>
+    <div class="card rv d1"><div class="core">
+      <span class="tag amber">Multi-week play</span>
+      <h3>Leagues</h3>
+      <p>Season standings, weekly matchups, and a championship night. Grab three
+        friends and claim your spot in the first Panther City league season.</p>
+      <div class="spacer"></div>
+      <a class="tlink" href="tel:8178830614">Get league updates</a>
+    </div></div>
+    <div class="card rv d2"><div class="core">
+      <span class="tag">Private parties</span>
+      <h3>Parties &amp; Buyouts</h3>
+      <p>Birthdays, bachelor parties, fantasy drafts, corporate nights. We handle the
+        bays, screens, and snacks. You take the credit.</p>
+      <div class="spacer"></div>
+      <a class="tlink" href="mailto:info@panthercitypartee.com">Plan your party</a>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="club"><section style="padding:88px 0"><div class="wrap clubin">
+  <svg class="cat-wm" viewBox="0 0 100 100">
+    <use href="#panther" fill="none" stroke="#f4f1e8" stroke-width="1.2" stroke-linejoin="round"/>
+  </svg>
+  <div>
+    <span class="eyebrow rv">About the den</span>
+    <h2 class="rv d1">More than sims.<br><span class="accent">A clubhouse.</span></h2>
+  </div>
+  <div>
+    <p class="big rv d1">Golf is better when the experience around it is worth staying
+      for. Hit the course on a tour-grade simulator, then let the night run long —
+      <em>watch parties, fight nights, and football Saturdays</em> on the big screens
+      between rounds.</p>
+    <p class="dim rv d2">Family-friendly by day, Panther City by night. Beginners
+      welcome: nobody loses a ball in here, and the AC never misses.</p>
+  </div>
+</div></section></div>
+
+<section id="membership"><div class="wrap">
+  <span class="eyebrow rv">Founding Membership</span>
+  <h2 class="rv d1">Stop asking what you're doing <span class="accent amber">this weekend.</span></h2>
+  <div class="member rv d1"><div class="memberin">
+    <div>
+      <span class="eyebrow" style="color:var(--amber)">Charter class · limited</span>
+      <h3>Become a <span class="accent">founding member</span></h3>
+      <p>The first membership class locks founding pricing for good. When the wait
+        list starts, founders never join it.</p>
+      <a class="cta gold" href="tel:8178830614">Claim founding rates <span class="pip">→</span></a>
+    </div>
+    <ul class="bens">
+      <li><i>◆</i><div><b>Daily practice time</b><br><span>Locked-in founding pricing, guaranteed for life of membership</span></div></li>
+      <li><i>◆</i><div><b>Priority booking</b><br><span>First pick of peak-night bays, before they hit the public calendar</span></div></li>
+      <li><i>◆</i><div><b>Member rates on guests &amp; parties</b><br><span>Bring the crew for less, book events at member pricing</span></div></li>
+      <li><i>◆</i><div><b>First crack at leagues &amp; lessons</b><br><span>Founders draft first when league season opens</span></div></li>
+    </ul>
+  </div></div>
+</section></div>
+
+<section style="padding-top:0"><div class="wrap">
+  <span class="eyebrow rv">Rates</span>
+  <h2 class="rv d1">Simple rates. <span class="accent">Serious reps.</span></h2>
+  <div class="rate">
+    <div class="card rv"><div class="core">
+      <span class="tag">Hourly</span>
+      <div class="price">$60<small> / hour, per bay</small></div>
+      <ul>
+        <li>Up to 4 players — split it four ways</li>
+        <li>All courses &amp; game modes included</li>
+        <li>Clubs available if you're traveling light</li>
+      </ul>
+      <a class="cta wide" href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">Book your hour <span class="pip">→</span></a>
+    </div></div>
+    <div class="card rv d1"><div class="core">
+      <span class="tag amber">Groups &amp; events</span>
+      <div class="price">Custom<small> — bays, food &amp; screens</small></div>
+      <ul>
+        <li>Multi-bay packages &amp; full buyouts</li>
+        <li>Fantasy drafts, corporate nights, birthdays</li>
+        <li>We plan it, you show up</li>
+      </ul>
+      <a class="cta wide" href="mailto:info@panthercitypartee.com">Plan your event <span class="pip">→</span></a>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow rv">Word on the street</span>
+  <h2 class="rv d1">Fort Worth is <span class="accent">already talking.</span></h2>
+  <div class="revs">
+    <div class="card rev rv"><div class="core">
+      <div class="stars">★★★★★</div>
+      <p>"Very nice place to have a chill night with family and friends — great
+        hospitality. Definitely recommend!"</p>
+      <div class="spacer"></div><span>Isaac A. · Google</span>
+    </div></div>
+    <div class="card rev rv d1"><div class="core">
+      <div class="stars">★★★★★</div>
+      <p>"The vibe was amazing from start to finish. You can tell a lot of effort goes
+        into making sure people have a good time."</p>
+      <div class="spacer"></div><span>Lluvia H. · Google</span>
+    </div></div>
+    <div class="card rev rv d2"><div class="core">
+      <div class="stars">★★★★★</div>
+      <p>"Fun place for a family and friends night! Definitely recommend."</p>
+      <div class="spacer"></div><span>Alexis D. · Google</span>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+  <div class="visit">
+    <div>
+      <span class="eyebrow rv">Visit the den</span>
+      <h2 class="rv d1">On Camp Bowie, minutes from <span class="accent">everywhere west.</span></h2>
+      <p class="sub rv d2">9124 Camp Bowie West Blvd, Ste 550<br>Fort Worth, TX 76116</p>
+      <div class="hours rv d2">
+        <div><span>Monday – Sunday</span><b>9:00a – 2:00a</b></div>
+        <div><span>Phone</span><b>(817) 883-0614</b></div>
+        <div><span>Walk-ins</span><b>Welcome · booking recommended</b></div>
+      </div>
+    </div>
+    <div class="shell rv d1"><div class="map">
+      <svg viewBox="0 0 400 360" preserveAspectRatio="none">
+        <path d="M0 260 L400 150" stroke="rgba(244,241,232,.16)" stroke-width="14" fill="none"/>
+        <path d="M0 260 L400 150" stroke="rgba(244,241,232,.05)" stroke-width="30" fill="none"/>
+        <path d="M120 0 L180 360" stroke="rgba(244,241,232,.08)" stroke-width="8" fill="none"/>
+        <path d="M280 0 L310 360" stroke="rgba(244,241,232,.08)" stroke-width="8" fill="none"/>
+        <path d="M0 100 L400 60" stroke="rgba(244,241,232,.06)" stroke-width="6" fill="none"/>
+        <text x="18" y="248" fill="rgba(244,241,232,.4)" font-size="11" font-family="monospace" transform="rotate(-15.5 18 248)">CAMP BOWIE W BLVD</text>
+      </svg>
+      <div class="pin"><div class="dot"></div><b>PCP · Ste 550</b></div>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="ready"><section style="padding:84px 0" id="events">
+  <svg class="cat-wm" viewBox="0 0 100 100">
+    <use href="#panther" fill="none" stroke="#f4f1e8" stroke-width="1.2" stroke-linejoin="round"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow rv" style="justify-content:center;display:flex">Get started</span>
+    <h2 class="rv d1">Ready to <span class="accent">prowl?</span></h2>
+    <p class="sub rv d2">Book a bay tonight, or make Panther City part of your weekly routine.</p>
+    <div class="hero-ctas rv d3" style="margin-top:26px">
+      <a class="cta" href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">Book a Bay <span class="pip">→</span></a>
+      <a class="ghost" href="#membership">Explore membership</a>
+    </div>
+  </div>
+</section></div>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="mark" href="#top" style="margin-bottom:10px;justify-self:start">
+        <svg width="26" height="26" viewBox="0 0 100 100">
+          <use href="#panther" fill="#0d130e" stroke="#53b36b" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="30,46 44,43 42,52 32,53" fill="#53b36b"/>
+          <polygon points="70,46 56,43 58,52 68,53" fill="#53b36b"/>
+        </svg>
+        <b>Panther City ParTee</b>
+      </a>
+      <p class="dim">Golf, family &amp; fun under one roof — Panther City's indoor golf
+        den on Camp Bowie, west Fort Worth.</p>
+    </div>
+    <div>
+      <h5>Play</h5>
+      <a href="https://app.squareup.com/appointments/book/8aszujprgggndc/L1WDDMJEJ9J1E/start">Book a bay</a>
+      <a href="#membership">Founding membership</a>
+      <a href="#events">Parties &amp; events</a>
+    </div>
+    <div>
+      <h5>Hit us up</h5>
+      <a href="tel:8178830614">(817) 883-0614</a>
+      <a href="mailto:info@panthercitypartee.com">info@panthercitypartee.com</a>
+    </div>
+    <div>
+      <h5>Follow</h5>
+      <a href="https://www.instagram.com/panthercitypartee/">Instagram</a>
+      <a href="https://www.tiktok.com/">TikTok</a>
+      <a href="https://www.facebook.com/people/Panther-City-ParTee/61587504749607/">Facebook</a>
+    </div>
+  </div>
+  <div class="concept">
+    <span>Website redesign concept · prepared by Climbable · August 2026</span>
+    <span>Demo only — not the live panthercitypartee.com</span>
+  </div>
+</div></footer>
+
+<script>
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}
+  })},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
